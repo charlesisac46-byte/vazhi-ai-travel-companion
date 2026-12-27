@@ -1,0 +1,158 @@
+{
+  "name": "Place",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "nameTamil": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "descriptionTamil": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "beach",
+        "temple",
+        "market",
+        "park",
+        "museum",
+        "food",
+        "heritage",
+        "nature",
+        "mall",
+        "church",
+        "hotel"
+      ]
+    },
+    "interests": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "nature",
+          "food",
+          "culture",
+          "shopping",
+          "quiet"
+        ]
+      }
+    },
+    "crowdLevel": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "crowdByTime": {
+      "type": "object",
+      "properties": {
+        "morning": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "afternoon": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "evening": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      }
+    },
+    "lesserKnown": {
+      "type": "boolean",
+      "default": false
+    },
+    "budgetTier": {
+      "type": "string",
+      "enum": [
+        "free",
+        "low",
+        "medium",
+        "premium"
+      ],
+      "default": "low"
+    },
+    "typicalCost": {
+      "type": "number",
+      "default": 0
+    },
+    "area": {
+      "type": "string"
+    },
+    "areaTamil": {
+      "type": "string"
+    },
+    "imageUrl": {
+      "type": "string"
+    },
+    "tips": {
+      "type": "string"
+    },
+    "tipsTamil": {
+      "type": "string"
+    },
+    "wheelchairAccess": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "partial",
+        "no",
+        "unknown"
+      ],
+      "default": "unknown"
+    },
+    "accessNotes": {
+      "type": "string"
+    },
+    "accessNotesTamil": {
+      "type": "string"
+    },
+    "accessVerified": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

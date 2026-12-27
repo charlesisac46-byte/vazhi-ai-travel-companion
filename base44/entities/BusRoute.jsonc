@@ -1,0 +1,54 @@
+{
+  "name": "BusRoute",
+  "type": "object",
+  "properties": {
+    "number": {
+      "type": "string"
+    },
+    "stops": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sourceUrl": {
+      "type": "string"
+    },
+    "distanceKm": {
+      "type": "number"
+    },
+    "fareLow": {
+      "type": "number"
+    },
+    "fareHigh": {
+      "type": "number"
+    },
+    "verifiedDate": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "number",
+    "stops",
+    "sourceUrl"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
