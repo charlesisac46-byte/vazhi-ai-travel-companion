@@ -1,4 +1,39 @@
-# Base44 Project
+# Vazhi (வழி) — AI Travel Companion
+
+**Plan. Pay Fair. Explore.**
+
+Vazhi is a Chennai-focused travel companion combining itinerary planning, transport fare estimates, local discovery and AI-powered voice assistance.
+
+## Features
+
+- Travel planning and tourist itineraries
+- Pay Fair estimates for road and public transport
+- Chennai bus, metro and suburban rail reference data
+- AI chat, speech transcription and spoken replies
+- Tamil and English language support
+- Guest access, authentication and offline caching
+
+## Technology
+
+React, Vite, Tailwind CSS, JavaScript, TypeScript, Base44 SDK and backend functions.
+
+## Project structure
+
+- `src/pages/` — application screens
+- `src/components/` — reusable application and UI components
+- `src/lib/` — client utilities and state
+- `base44/functions/` — backend endpoints
+- `base44/entities/` — data schemas
+- `base44/shared/` — transport data and planning logic
+
+## Repository status
+
+Imported from the Base44 application. This is a source snapshot, not a confirmed live GitHub synchronization. Runtime credentials and production database records are not part of the source import. Build and runtime validation, comprehensive security review and dataset licensing review are pending. Keep this repository private until those reviews are complete.
+
+## Base44 development instructions
+
+The original platform instructions are retained below for reference. Git synchronization and deployment instructions apply only after the corresponding Base44 integration is configured.
+
 
 Use this repository to run and edit the app locally, then publish changes back through Base44.
 
