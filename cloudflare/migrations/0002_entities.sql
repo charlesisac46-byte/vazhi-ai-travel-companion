@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, identity_subject TEXT NOT NULL UNIQUE, role TEXT NOT NULL DEFAULT 'user' CHECK(role IN ('user','admin')), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS plans (id TEXT PRIMARY KEY, owner_id TEXT NOT NULL REFERENCES users(id), guest_source_id TEXT, payload TEXT NOT NULL CHECK(json_valid(payload)), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, UNIQUE(owner_id,guest_source_id));
+CREATE INDEX IF NOT EXISTS plans_owner ON plans(owner_id,created_at);
+CREATE TABLE IF NOT EXISTS chat_messages (id TEXT PRIMARY KEY, owner_id TEXT NOT NULL REFERENCES users(id), role TEXT NOT NULL CHECK(role IN ('user','assistant')), content TEXT NOT NULL, language TEXT NOT NULL DEFAULT 'en' CHECK(language IN ('en','ta')), voice INTEGER NOT NULL DEFAULT 0 CHECK(voice IN (0,1)), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE INDEX IF NOT EXISTS chat_owner ON chat_messages(owner_id,created_at);
+CREATE TABLE IF NOT EXISTS places (id TEXT PRIMARY KEY, payload TEXT NOT NULL CHECK(json_valid(payload)));
+CREATE TABLE IF NOT EXISTS bus_routes (id TEXT PRIMARY KEY, payload TEXT NOT NULL CHECK(json_valid(payload)));
+CREATE TABLE IF NOT EXISTS fare_rates (key TEXT PRIMARY KEY, verified_at TEXT, rates TEXT NOT NULL CHECK(json_valid(rates)), source_urls TEXT NOT NULL CHECK(json_valid(source_urls)));
+CREATE TABLE IF NOT EXISTS geo_cache (place_key TEXT PRIMARY KEY, label TEXT, latitude REAL NOT NULL CHECK(latitude BETWEEN -90 AND 90), longitude REAL NOT NULL CHECK(longitude BETWEEN -180 AND 180));
+CREATE TABLE IF NOT EXISTS ai_usage (owner_id TEXT NOT NULL REFERENCES users(id), day TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0 CHECK(count>=0), PRIMARY KEY(owner_id,day));
+UPDATE app_health SET schema_version=2 WHERE id=1;
