@@ -1,0 +1,18 @@
+{
+  "name": "Vazhi — Chennai Travel Companion",
+  "short_name": "Vazhi",
+  "description": "Plan. Pay fair. Explore Chennai — your bilingual AI travel companion.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F5F0",
+  "theme_color": "#123C47",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://media.base44.com/images/public/6ab8dff5d9bf7c0103173064/e3fe30787_generated_image.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
